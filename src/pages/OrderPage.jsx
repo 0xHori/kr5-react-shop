@@ -1,4 +1,6 @@
 import { Alert, Button } from '@mui/material';
+import { totalCart } from '../utils/cart';
+import { formatPrice } from '../utils/productUtils';
 import { useState } from 'react';
 import FormField from '../components/FormField';
 import { useStoredState } from '../hooks/useStoredState';
@@ -11,7 +13,7 @@ function normalizeDraft(value, fallback) {
   ]));
 }
 
-export default function OrderPage() {
+export default function OrderPage({ cart, onComplete }) {
   const [formData, setFormData] = useStoredState('vinylshop:react:draft', emptyDraft, normalizeDraft);
   const [submitted, setSubmitted] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -33,11 +35,14 @@ export default function OrderPage() {
     setFormData(emptyDraft);
     setSubmitted(false);
     setSuccess(true);
+    onComplete();
   }
 
   return <>
     <h1>Заявка на заказ</h1>
     <p>Учебная форма. Для демонстрации используйте вымышленные контакты.</p>
+    {cart.length > 0 && <p>Позиции: {cart.map(({ title, quantity }) => `${title} × ${quantity}`).join(', ')}.
+      Итого: {formatPrice(totalCart(cart))}.</p>}
     <form className="panel form" noValidate onSubmit={handleSubmit}>
       <FormField name="name" label="Имя" value={formData.name} onChange={handleChange} error={errors.name} autoComplete="name" />
       <FormField name="email" label="E-mail" type="email" value={formData.email} onChange={handleChange} error={errors.email} autoComplete="email" />
