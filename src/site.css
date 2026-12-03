@@ -78,3 +78,4 @@ main { padding-block: 1.75rem 3rem; }
 .detail { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .detail .cover { max-width: 23rem; }
 .stack { display: grid; gap: .8rem; }
+.field input[type="checkbox"] { width: auto; min-height: 1.25rem; justify-self: start; }
