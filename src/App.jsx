@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import Header from './components/Header';
-import ProductList from './components/ProductList';
-import { products } from './data/products';
+import CatalogPage from './pages/CatalogPage';
 
 export default function App() {
-  return <><Header /><main className="shell"><h1>Каталог пластинок</h1>
-    <ProductList products={products} />
+  const [addedCount, setAddedCount] = useState(0);
+  return <><Header addedCount={addedCount} /><main className="shell">
+    <CatalogPage onAdd={() => setAddedCount((count) => count + 1)} />
   </main></>;
 }
