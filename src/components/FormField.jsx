@@ -1,9 +1,14 @@
-export default function FormField({ name, label, error, multiline, ...field }) {
-  const Input = multiline ? 'textarea' : 'input';
-  return <label className="field" htmlFor={name}>
-    {label}
-    <Input id={name} name={name} aria-invalid={Boolean(error)}
-      aria-describedby={error ? `${name}-error` : undefined} {...field} />
-    {error && <span className="error" id={`${name}-error`}>{error}</span>}
-  </label>;
+import { Checkbox, FormControl, FormControlLabel, FormHelperText, TextField } from '@mui/material';
+
+export default function FormField({ name, label, error, multiline, type, ...field }) {
+  if (type === 'checkbox') {
+    return <FormControl error={Boolean(error)}>
+      <FormControlLabel label={label} control={<Checkbox id={name} name={name}
+        slotProps={{ input: { 'aria-invalid': Boolean(error), 'aria-describedby': error ? `${name}-error` : undefined } }}
+        {...field} />} />
+      {error && <FormHelperText id={`${name}-error`}>{error}</FormHelperText>}
+    </FormControl>;
+  }
+  return <TextField id={name} name={name} label={label} type={type} multiline={multiline}
+    minRows={multiline ? 3 : undefined} error={Boolean(error)} helperText={error} {...field} />;
 }

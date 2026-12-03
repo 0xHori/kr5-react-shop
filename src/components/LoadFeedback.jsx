@@ -1,7 +1,15 @@
+import { Alert, Button, Skeleton } from '@mui/material';
+
 export default function LoadFeedback({ isLoading, error, retry }) {
-  if (isLoading) return <p role="status">Загрузка товаров…</p>;
+  if (isLoading) return <>
+    <p role="status">Загрузка товаров…</p>
+    <div className="cards" aria-hidden="true">
+      <Skeleton variant="rounded" height={170} /><Skeleton variant="rounded" height={170} />
+    </div>
+  </>;
   if (!error) return null;
   return <div className="stack">
-    <p role="alert">{error}</p><button className="button" onClick={retry}>Повторить загрузку</button>
+    <Alert severity="error">{error}</Alert>
+    <Button variant="outlined" onClick={retry}>Повторить загрузку</Button>
   </div>;
 }
