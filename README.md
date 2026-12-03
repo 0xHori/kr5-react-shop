@@ -16,3 +16,4 @@
 - №21. OrderPage и FormField, контролируемые поля, валидация, черновик заявки и счётчик в localStorage через useEffect.
 - №22. BrowserRouter и маршруты `/`, `/catalog`, `/catalog/:productId`, `/cart`, `/order`, `*`. При размещении SPA настройте возврат index.html для маршрутов.
 - №23. Каталог и карточка получают public/products.json через productsApi.js и useEffect. HTTP-ошибки, повтор, AbortController и отсутствующий ID обработаны отдельно.
+- №24. ThemeProvider, CssBaseline и Material UI для шапки, карточек, фильтров и формы. Ошибки полей видны через error/helperText, загрузка показывает Skeleton.

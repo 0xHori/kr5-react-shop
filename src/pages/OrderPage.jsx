@@ -1,3 +1,4 @@
+import { Alert, Button } from '@mui/material';
 import { useState } from 'react';
 import FormField from '../components/FormField';
 import { useStoredState } from '../hooks/useStoredState';
@@ -44,8 +45,8 @@ export default function OrderPage() {
       <FormField name="comment" label="Комментарий" multiline value={formData.comment} onChange={handleChange} />
       <FormField name="consent" label="Я подтверждаю согласие" type="checkbox" checked={formData.consent}
         onChange={handleChange} error={errors.consent} />
-      <button className="button">Подготовить заявку</button>
-      {success && <p role="status">Заявка подготовлена. Данные не отправлены.</p>}
+      <Button variant="contained" type="submit">Подготовить заявку</Button>
+      {success && <Alert severity="success" role="status">Заявка подготовлена. Данные не отправлены.</Alert>}
     </form>
   </>;
 }
