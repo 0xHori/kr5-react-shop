@@ -1,4 +1,4 @@
-export const products = [
+[
   {
     "artist": "Кишлак",
     "description": "",
@@ -95,4 +95,4 @@ export const products = [
     "rating": 4.3,
     "isAvailable": false
   }
-];
+]
