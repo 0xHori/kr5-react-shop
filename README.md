@@ -15,3 +15,4 @@
 - №20. Контролируемый поиск, фильтр, сортировка, счётчик добавлений и пустой результат в CatalogPage.
 - №21. OrderPage и FormField, контролируемые поля, валидация, черновик заявки и счётчик в localStorage через useEffect.
 - №22. BrowserRouter и маршруты `/`, `/catalog`, `/catalog/:productId`, `/cart`, `/order`, `*`. При размещении SPA настройте возврат index.html для маршрутов.
+- №23. Каталог и карточка получают public/products.json через productsApi.js и useEffect. HTTP-ошибки, повтор, AbortController и отсутствующий ID обработаны отдельно.
